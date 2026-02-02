@@ -191,3 +191,40 @@ app.get("/api/dashboard", (req, res, next) => {
         });
     });
 });
+
+// Flashcards (Wrong answers from previous day)
+app.get("/api/flashcards", (req, res, next) => {
+    // Get questions answered incorrectly 'yesterday'
+    // We use SQLite's date function. 
+    // Note: For testing purposes, you might want to remove certain filters, 
+    // but here is the logic for "previous day's wrong answers".
+
+    // Logic: Look for history entries where is_correct=0 AND date is yesterday.
+
+    const sql = `
+        SELECT DISTINCT q.* 
+        FROM history h
+        JOIN questions q ON h.question_id = q.id
+        WHERE h.is_correct = 0 
+        AND date(h.timestamp) = date('now', '-1 day', 'localtime')
+    `;
+
+    // DEBUG MODE: If you want to see ALL wrong answers regardless of date (for testing today), uncomment below:
+    // const sql = `
+    //    SELECT DISTINCT q.* 
+    //    FROM history h
+    //    JOIN questions q ON h.question_id = q.id
+    //    WHERE h.is_correct = 0 
+    // `;
+
+    db.all(sql, [], (err, rows) => {
+        if (err) {
+            res.status(400).json({ "error": err.message });
+            return;
+        }
+        res.json({
+            "message": "success",
+            "data": rows
+        });
+    });
+});

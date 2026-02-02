@@ -3,6 +3,7 @@ import Home from './pages/Home';
 import QuestionPage from './pages/QuestionPage';
 import Admin from './pages/Admin';
 import Dashboard from './pages/Dashboard';
+import Flashcards from './pages/Flashcards';
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
             <Link to="/" className="logo">ConcursoQuiz</Link>
             <nav>
               <NavLink to="/">Matérias</NavLink>
+              <NavLink to="/flashcards">Revisão (24h)</NavLink>
               <NavLink to="/dashboard">Dashboard</NavLink>
               <NavLink to="/admin">Cadastro de Questões</NavLink>
             </nav>
@@ -25,6 +27,7 @@ function App() {
             <Route path="/question/:subject/:subtopic" element={<QuestionPage />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/flashcards" element={<Flashcards />} />
           </Routes>
         </main>
       </div>
